@@ -1,0 +1,28 @@
+services:
+
+  app:
+    build: .
+    ports:
+      - "3000:80"       # Acceder desde: http://ip-de-la-vm:3000
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama   # Modelos persisten entre reinicios
+    restart: unless-stopped
+    # ── GPU (NVIDIA) ──────────────────────────────────────────────
+    # Si la VM tiene GPU NVIDIA y nvidia-container-toolkit instalado,
+    # descomentá estas líneas para acelerar los modelos:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:
